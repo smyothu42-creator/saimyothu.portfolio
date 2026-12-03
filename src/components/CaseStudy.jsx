@@ -250,6 +250,32 @@ const JUMP_OFFSET = 88
 
 function CaseJump({ caseRef, sections }) {
   const [active, setActive] = useState(null)
+  const listRef = useRef(null)
+  const pillRef = useRef(null)
+
+  useEffect(() => {
+    const pill = pillRef.current
+    const list = listRef.current
+    if (!pill || !list) return
+    const index = sections.findIndex((section) => section.id === active)
+    const item = index >= 0 ? list.querySelectorAll('a')[index] : null
+    if (!item) {
+      pill.classList.remove('is-on')
+      return
+    }
+    const place = () => {
+      pill.style.width = `${item.offsetWidth}px`
+      pill.style.transform = `translateX(${item.offsetLeft}px)`
+    }
+    if (pill.classList.contains('is-on')) {
+      place()
+    } else {
+      pill.classList.add('is-instant')
+      place()
+      requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.remove('is-instant')))
+    }
+    pill.classList.add('is-on')
+  }, [active, sections])
 
   useEffect(() => {
     const page = caseRef.current
@@ -299,7 +325,8 @@ function CaseJump({ caseRef, sections }) {
       aria-label="Case study sections"
       aria-hidden={!active}
     >
-      <ul className="em-case-jump-list">
+      <ul className="em-case-jump-list" ref={listRef}>
+        <li className="em-case-jump-pill" ref={pillRef} aria-hidden="true" />
         {sections.map(({ id, jumpLabel }) => (
           <li key={id}>
             <a href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={(event) => jump(event, id)}>
