@@ -54,9 +54,13 @@ Do not assume every declared font is globally active; verify the target selector
 ## Shared component language
 
 - `Topbar.jsx` supplies the active non-home masthead and hides on downward scrolling after the page passes 80px.
+- On case-study routes, the same scroll handler reveals a compact fixed header while the masthead is hidden, with Back on the left and Next Project on the right. Both headers share page gutters and slide timing. Back uses the router's history-aware `data-back` behavior with Home as fallback; Next Project follows the case pager's `HOME_WORK` order and wraps to the first case.
+- A 3px reading-progress line stays at the top edge of the viewport, above either case-study header. Its emerald/cobalt/coral/gold gradient uses the illustration tokens; progress follows total scrollable page distance, with ResizeObserver updates for loaded media and viewport changes. Transition copies hide the line.
 - `Home.jsx` renders the split landing page, interactive project rows, and project previews such as the POS, phone, Flowy card collage, brand book, and external-link arrow.
 - `ui.jsx` provides generic cards, link-buttons, back buttons, icons, social/contact units, segmented filters, and take notes.
 - `Media.jsx` is the shared case cover renderer with image, video, poster, mobile-video, reduced-motion, and Data Saver behavior.
+- Home and the illustrated case-study sections use a shared editorial character style: exaggerated rounded forms, coral skin, emerald clothing, cobalt accents and stippled grain. Runtime assets are transparent `editorial-*.webp` files under `public/illustrations/` and the relevant case directories. Previous watercolor files are retained. The generation prompts and reference roles are recorded in `output/editorial-illustration-prompts.json`.
+- The participant donut and matching legend use shared `--rv-art-*` emerald, cobalt, coral and gold tokens. Case-section navigation uses a 14px outer radius, 10px tab radius and a neutral gray selected surface with dark text.
 - `CaseBlocks.jsx` contains structured research/product-story blocks such as flows, comparisons, journeys, decisions, blueprints, people, insights, wireframes, specs, achievements, and roadmaps.
 - `Story.jsx` contains richer media and narrative blocks such as impact grids, roles, tables, walkthroughs, films, demos, device frames, before/after comparisons, rails, steps, IA trees, bilingual cards, and brand pillars.
 - `useDragPill.js` centralizes pointer dragging for segmented controls and similar selection pills.
@@ -65,12 +69,14 @@ Case-study UI is data-driven. Add reusable story shapes to the renderer files an
 
 ## Motion and interaction
 
+- Initial document loads show a white wordmark intro: gray script fills left-to-right with the illustration gradient over 1.15 seconds, then docks into the header over 0.95 seconds. Home entrance animations pause until the intro releases the page. Reduced motion removes docking. The project-local `gsap-timeline` and `gsap-react` skills were sourced from GreenSock’s official `greensock/gsap-skills` repository.
+
 - GSAP handles home hover movement, route sheet/rail transitions, and selected case-study effects.
 - Lenis handles smooth page scrolling and is the only scroll controller components should call through `scrollToY`.
 - Native View Transitions provide a fallback page cross-fade when supported.
 - `.reveal` elements are activated by `App.jsx`, although `revamp.css` currently neutralizes older reveal styles and supplies its own targeted entrances.
 - About testimonials continue the Hero's opening motion: the heading and any quotes already in view join the page-sheet stagger in `PagePane`; below-fold quotes rise 18px and fade in through a local IntersectionObserver as they scroll into view.
-- UI sounds are installed once by `main.jsx`; interactive links and controls get a select sound.
+- UI interactions are silent; `main.jsx` does not install click sounds.
 
 Reduced motion is a first-class behavior: JavaScript checks `prefers-reduced-motion`, and all major stylesheets contain reduced-motion overrides. Preserve a still/instant path for every new animation.
 
@@ -85,7 +91,7 @@ The CSS uses feature-specific breakpoints rather than one global grid. The most 
 
 Container queries are used for dense visualizations such as journey maps. Test the relevant component around its own documented breakpoint rather than relying on a single desktop/mobile pair.
 
-Home sizes project-row padding against the space below the intro to show four full rows and roughly two thirds of the fifth on the initial view. Short screens keep a minimum padding so wrapped copy stays readable.
+Home uses a flex column to distribute the four featured rows across the remaining viewport height below the intro, with the last divider at the bottom and no reserved footer space. Mobile subtracts its 88px header from the dynamic viewport height. Short screens retain minimum row padding and can scroll.
 
 ## Flowy tokens and components
 

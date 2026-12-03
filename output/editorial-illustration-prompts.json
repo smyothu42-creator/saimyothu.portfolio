@@ -1,0 +1,57 @@
+{
+  "skill": "imagegen",
+  "mode": "built-in image_gen",
+  "discoveredAt": "https://www.skills.sh/openai/skills/imagegen",
+  "styleReferences": [
+    "/var/folders/2r/kls9my1s1_101_qvbh8ys0nm0000gn/T/codex-clipboard-j89Pna.png",
+    "/var/folders/2r/kls9my1s1_101_qvbh8ys0nm0000gn/T/codex-clipboard-HbxTxB.png",
+    "/var/folders/2r/kls9my1s1_101_qvbh8ys0nm0000gn/T/codex-clipboard-TrdX45.png"
+  ],
+  "sharedPrompt": "Use case: illustration-story. Create one polished editorial character illustration for a product designer portfolio. The three reference images are STYLE REFERENCES only, not subjects to copy. Match their bold sculptural rounded geometric silhouettes, exaggerated large hands and small expressive heads, black wavy hair, vivid coral/hot-pink skin, emerald clothing and electric cobalt accents, cream highlights, dense fine stippled print grain and airbrushed shadow planes. Original character and composition. No lettering, typography, logos, watermarks, frames or mock UI text. True transparent background, isolated composition with generous safe margin all around, no rectangular paper backdrop. Cohesive small website illustration, clear at 96px. Square composition unless specified. ",
+  "assets": [
+    {
+      "name": "home",
+      "subject": "a joyful young male product designer in an emerald shirt, leaning over a cobalt laptop, one oversized coral hand moving a large cream cursor arrow as if inviting the viewer to explore projects. A small cobalt four-point sparkle. Bust composition, wider than tall, no text. Deliver the image asset and save it on disk."
+    },
+    {
+      "name": "orderflow-owner",
+      "subject": "A worried cafe owner with exaggerated coral hands holding a curling stack of cream printed menus and small blank price tags, cobalt apron over emerald shirt. Communicate recurring reprinting costs. One character, no writing."
+    },
+    {
+      "name": "orderflow-staff",
+      "subject": "A busy cafe worker with oversized coral hands typing rapidly on a cobalt countertop POS terminal, emerald shirt, focused expression. A few cream receipt slips. Communicate manual order entry under pressure. No text."
+    },
+    {
+      "name": "orderflow-guest",
+      "subject": "A cafe guest in emerald holding a cobalt phone, looking anxiously toward a small queue indicated by two simplified background people, oversized coral hands, a small cream clock. Communicate pressure to order quickly without installing an app. No text."
+    },
+    {
+      "name": "orderflow-kitchen",
+      "subject": "A cook with black wavy hair in emerald uniform and cream chef cap, an oversized coral hand catching a cream printed order ticket from a cobalt kitchen receipt printer, a small food plate beside it. Communicate clear immediate kitchen orders. No text."
+    },
+    {
+      "name": "superfine-office",
+      "subject": "An office employee with black wavy hair and emerald shirt, large coral hands holding a cobalt phone and cream lunch bowl, puzzled by a small blank payment card. Communicate uncertainty about company meal allowance. No text."
+    },
+    {
+      "name": "superfine-floor",
+      "subject": "A floor worker wearing an emerald work shirt holding a cobalt phone in one oversized coral hand while a cream lunch bag rests in the other, looking at a small cream clock with no numbers. Communicate ordering a meal around a work shift before cutoff. No text."
+    },
+    {
+      "name": "superfine-admin",
+      "subject": "A company meal-program administrator in emerald, oversized coral hands organizing a cobalt clipboard with blank cream cards and small meal tokens, thoughtful expression. Communicate managing employee allowances and meal spending. No text."
+    },
+    {
+      "name": "superfine-status",
+      "subject": "An office employee in emerald looking puzzled at a cobalt phone with a simple empty cream status circle, a cream lunch bag beside them. Oversized coral hands, black wavy hair. Communicate uncertainty whether lunch is on its way. No text."
+    },
+    {
+      "name": "pohpoh-saving",
+      "subject": "A young adult in emerald with oversized coral hands carefully lowering a single cream-and-gold coin into a sculptural cobalt savings jar containing two gold coins. Hopeful expression and black wavy hair. Communicate gradual gold savings. No text."
+    },
+    {
+      "name": "pohpoh-transfer",
+      "subject": "A young adult in emerald holding a cobalt phone in one oversized coral hand and reaching toward a floating cream-and-gold coin with the other, two simple curved cobalt arrows connecting phone and coin. Communicate easy deposit and withdrawal of money or gold. No text."
+    }
+  ]
+}

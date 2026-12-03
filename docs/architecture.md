@@ -6,7 +6,7 @@ Verified against the repository on 2026-11-23.
 
 - Vite 8 builds and serves an ESM application from `index.html`.
 - React 19 and `react-dom` render the application into `#root`; development renders under `StrictMode`.
-- GSAP drives page-sheet transitions, home-row motion, and case-study motion. `@gsap/react` is declared but is not imported by current source code.
+- GSAP drives page-sheet transitions, home-row motion, and case-study motion. `@gsap/react` scopes and cleans up the initial wordmark intro timeline.
 - Lenis owns smooth scrolling. The active instance is shared through `src/scroll.js` for programmatic scrolling.
 - ESLint 10 uses the flat configuration with the recommended JavaScript, React Hooks, and Vite React Refresh rules.
 - The repository contains npm lockfile v3 and pnpm lockfile v9. Package scripts are `dev`, `build`, `lint`, and `preview`.
@@ -15,8 +15,10 @@ Verified against the repository on 2026-11-23.
 
 1. `index.html` sets metadata, preloads Figtree, Satoshi Medium, and the Pristine Script wordmark font, and loads `src/main.jsx`.
 2. `src/main.jsx` loads CSS in this order: `fonts.css`, `index.css`, `selv.css`, then `revamp.css`. Later layers win.
-3. `main.jsx` installs global UI sounds, parses the initial path, dynamically imports that page through `src/pages.js`, and only then mounts `App`.
+3. `main.jsx` parses the initial path, dynamically imports that page through `src/pages.js`, and only then mounts `App`.
 4. `src/App.jsx` renders the loaded page with `createElement`. Other route bundles are preloaded during idle time unless Data Saver is enabled.
+
+`main.jsx` mounts `components/Intro.jsx` once beside App, so the intro runs on document loads and reloads, never internal route changes. After the Pristine Script font loads, a centered gray wordmark fills with the illustration gradient and docks into the measured live header logo as the white backdrop fades. The app is inert and Lenis stops until completion. Escape, Skip intro and a six-second fail-open timeout release the page. Reduced motion uses a brief fade without cross-screen movement. Routes with no wordmark fade out in place.
 
 There is no third-party routing library. `src/pages.js` is the route table and parser; `App.jsx` intercepts same-origin root-relative anchor clicks, uses the History API, and handles `popstate`.
 
@@ -38,7 +40,7 @@ Link clicks and browser back/forward navigation share the same page transitions.
 
 - Route components are dynamically imported from `src/components/` or `src/flowy/` by `src/pages.js`.
 - `src/data.js` is the main content model: profile, navigation metadata, case studies, project order, testimonials, About content, social links, email, and contact hints.
-- `src/components/Home.jsx` contains the Home project previews and their result/metric copy. `HOME_WORK` in `src/data.js` orders the six case studies on Home and in the case-study pager. Home appends a direct link to the OrderFlow landing page after the case studies.
+- `src/components/Home.jsx` contains the Home project previews and their result/metric copy. Home displays the first four entries in `HOME_WORK`, which also orders the case-study pager.
 - `src/components/CaseStudy.jsx` finds a case by slug, renders its metadata and sections, and dispatches each data block to a renderer from `CaseBlocks.jsx` or `Story.jsx`.
 - `src/components/ui.jsx` holds shared primitives such as cards, buttons, icons, social links, the contact close, segmented filters, and handwritten “take” notes.
 - `src/flowy/` is a self-contained design-system reference page with its own components and scoped CSS.
@@ -55,7 +57,7 @@ AVIF selection is build-assisted:
 2. `src/avif.js` checks browser support and rewrites matching image paths.
 3. `src/data.js` applies that rewrite to its exported content models in place.
 
-Video components respect reduced-motion and, where implemented, Data Saver. `Media.jsx` uses posters and chooses a smaller mobile video when provided. Global click sounds in `src/sfx.js` use Web Audio with an `Audio` fallback and wait for user activation where required.
+Video components respect reduced-motion and, where implemented, Data Saver. `Media.jsx` uses posters and chooses a smaller mobile video when provided. UI click sounds are disabled: `main.jsx` does not import or install `src/sfx.js`. The sound module and clips remain on disk but are not loaded by the application.
 
 ## Build and hosting
 

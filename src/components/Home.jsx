@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { HOME_WORK, ORDERFLOW_URL, PROFILE } from '../data'
 import { StageHint } from './ui'
@@ -6,26 +6,27 @@ import { StageHint } from './ui'
 export const HOME_PROJECTS = {
   orderflow: {
     year: '2026',
-    line: '1,300+ orders in 42 days',
-    metric: 'QR ordering for cafés, with the till left in place',
+    line: 'OrderFlow',
+    metric: '1,300+ orders in 42 days',
     kind: 'pos',
     pos: '/case/orderflow/feat/a-qr.mp4',
   },
-  'mtb-pay-merchant': { year: '2025', line: '100+ merchants on the App Store', metric: 'A wallet for shopkeepers at a busy counter', kind: 'phone', src: '/case/mtb-pay-merchant/flows/receive.mp4' },
-  'flowy-design-system': { year: 'Ongoing', line: 'Flowy an agentic design system', metric: 'Catalog in review, screens not moved yet', kind: 'flowy', src: '/case/flowy/cover.jpg?v=2' },
-  pohpoh: { year: '2024', line: 'Poh Poh · Money and gold wallet', metric: 'Prototype · tested with 4 participants', kind: 'phone', src: '/case/pohpoh/hover.mp4?v=4', poster: '/case/pohpoh/hover-poster.webp' },
-  'superfine-employee': { year: '2026', line: '$173K in lunch orders in 6 weeks', metric: 'Office meal ordering with the allowance up front', kind: 'phone', src: '/case/superfine-employee/flows/m-order.mp4' },
+  'mtb-pay-merchant': { year: '2025', line: 'MTB Pay Merchant', metric: 'Used by 100+ merchants', kind: 'phone', src: '/case/mtb-pay-merchant/flows/receive.mp4' },
+  'flowy-design-system': { year: 'Ongoing', line: 'Flowy an agentic design system', metric: '21 shared components under review', kind: 'flowy', src: '/case/flowy/cover.jpg?v=2' },
+  pohpoh: { year: '2024', line: 'Poh Poh', metric: '37% faster tasks in user testing', kind: 'phone', src: '/case/pohpoh/hover.mp4?v=4', poster: '/case/pohpoh/hover-poster.webp' },
+  'superfine-employee': { year: '2026', line: 'SuperFine Kitchen', metric: '$173K in lunch orders in 6 weeks', kind: 'phone', src: '/case/superfine-employee/flows/m-order.mp4' },
+  'sfk-driver-app': { year: '2026', line: 'SuperFine Driver App', metric: 'Prototyped in 3 sprints to guide the build', kind: 'image', src: '/case/superfine/thumb.jpg?v=4' },
   'uz-branding': {
     year: '2026',
-    line: 'A womenswear identity',
-    metric: 'A premium identity carried from the tag to the shopfront',
+    line: 'UZ',
+    metric: 'One brand identity across print and digital',
     kind: 'brand',
     mark: '/case/uz-branding/mark-white.png',
     src: '/case/uz-branding/hover-photo.jpg?v=5',
   },
   'orderflow-landing': {
     line: 'OrderFlow Landing Page',
-    metric: 'The website for OrderFlow’s QR ordering system',
+    metric: 'Launched OrderFlow’s product website',
     year: '2026',
     kind: 'external',
     href: ORDERFLOW_URL,
@@ -60,6 +61,7 @@ function paintYear(row, on, still) {
 }
 
 function paintRow(row, on) {
+  if (window.matchMedia('(max-width: 860px)').matches) return
   const still = reduceMotion()
   gsap.to(row.querySelector('.em-row-body'), { x: on && !still ? 6 : 0, duration: still ? 0 : 0.45, ease: 'power2.out', overwrite: 'auto' })
   const textMotion = {
@@ -232,55 +234,19 @@ function Stage({ shot, shots }) {
 
 export default function Home() {
   const [active, setActive] = useState(null)
-  const homeRef = useRef(null)
-  const introRef = useRef(null)
-  const listRef = useRef(null)
-  const work = [...HOME_WORK, 'orderflow-landing']
+  const work = HOME_WORK.slice(0, 4)
     .map((slug) => (HOME_PROJECTS[slug] ? { slug, ...HOME_PROJECTS[slug] } : null))
     .filter(Boolean)
 
-  useLayoutEffect(() => {
-    const home = homeRef.current
-    const list = listRef.current
-    const rows = Array.from(list.querySelectorAll('.em-row')).slice(0, 5)
-    if (rows.length < 5) return
-
-    const bodies = rows.map((row) => row.querySelector('.em-row-body'))
-    const visibleRows = 4 + 2 / 3
-
-    function fitRows() {
-      const listTop = list.getBoundingClientRect().top - home.getBoundingClientRect().top
-      const available = window.innerHeight - listTop - list.clientTop
-      // Budget for the actual text height, including wrapped titles and descriptions.
-      const contentHeight = bodies.reduce((sum, body, index) => {
-        const border = parseFloat(getComputedStyle(rows[index]).borderBottomWidth)
-        const visibleFraction = index === 4 ? 2 / 3 : 1
-        return sum + (body.getBoundingClientRect().height + border) * visibleFraction
-      }, 0)
-      const padding = (available - contentHeight) / (2 * visibleRows)
-      list.style.setProperty('--em-row-padding', `${padding}px`)
-    }
-
-    fitRows()
-    const observer = new ResizeObserver(fitRows)
-    observer.observe(introRef.current)
-    bodies.forEach((body) => observer.observe(body))
-    window.addEventListener('resize', fitRows)
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', fitRows)
-    }
-  }, [])
-
   return (
-    <div className="em-home" ref={homeRef}>
+    <div className="em-home">
       <Stage shot={active} shots={work} />
       <div className="em-work">
-        <p className="em-intro" ref={introRef}>
+        <p className="em-intro">
           <Note parts={PROFILE.note} />
         </p>
 
-        <div className="em-list" ref={listRef}>
+        <div className="em-list" id="home-projects">
           {work.map((item, index) => (
             <a
               className="em-row"

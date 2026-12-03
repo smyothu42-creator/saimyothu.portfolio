@@ -1,0 +1,86 @@
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+#project-reveal-options { --paper: light-dark(#f2f2f3,#232428); --ink: light-dark(#202833,#ececf0); --soft: light-dark(#6e6e73,#b7b7bf); --rule: light-dark(#e1e1e4,#393a40); --strip: light-dark(#eaeaec,#2c2d33); font-family: Figtree, sans-serif; }
+#project-reveal-options .preview-stage { min-height: 475px; padding: 20px 0; }
+#project-reveal-options .portfolio { background: var(--paper); color: var(--ink); }
+#project-reveal-options .projects { padding: 0 32px; }
+#project-reveal-options .project { padding: 28px 0; border-bottom: 1px solid var(--rule); }
+#project-reveal-options .project-top { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+#project-reveal-options .project-name { font-size:22px; font-weight:600; }
+#project-reveal-options .year { font-size:16px; }
+#project-reveal-options .impact { margin:8px 0 0; font-size:16px; line-height:1.45; color:var(--soft); }
+#project-reveal-options .reveal { width:100%; min-height:var(--control-height,60px); display:flex; align-items:center; justify-content:center; gap:10px; padding:12px 24px; border:0; border-radius:0; color:var(--soft); background:transparent; font:500 18px Figtree,sans-serif; }
+#project-reveal-options .reveal:hover { color:var(--ink); background:var(--strip); }
+#project-reveal-options .reveal:focus-visible { outline:2px solid var(--ink); outline-offset:-4px; }
+#project-reveal-options .reveal svg { width:20px; height:20px; transition:transform .3s ease; }
+#project-reveal-options .reveal[aria-expanded=true] svg { transform:rotate(180deg); }
+#project-reveal-options .soft-strip .reveal { background:var(--strip); }
+#project-reveal-options .count { border-radius:999px; padding:3px 8px; background:var(--rule); font-size:12px; color:var(--soft); }
+#project-reveal-options .extras { display:grid; grid-template-rows:0fr; transition:grid-template-rows .55s cubic-bezier(.4,0,.2,1); }
+#project-reveal-options .extras-inner { overflow:hidden; opacity:0; transform:translateY(12px); transition:opacity .4s,transform .5s; }
+#project-reveal-options .portfolio.open .extras { grid-template-rows:1fr; }
+#project-reveal-options .portfolio.open .extras-inner { opacity:1; transform:none; }
+@media(max-width:480px) { #project-reveal-options .projects { padding:0 20px; } #project-reveal-options .project-name { font-size:20px; } }
+@media(prefers-reduced-motion:reduce) { #project-reveal-options .extras, #project-reveal-options .extras-inner, #project-reveal-options .reveal svg { transition:none; } }
+</style>
+<div id="project-reveal-options">
+  <div class="viz-carousel viz-dotted-background" aria-label="Project reveal treatments">
+    <section data-variant="Integrated" aria-label="Integrated project reveal">
+      <div class="preview-stage"><div class="portfolio" aria-label="Integrated treatment">
+        <div class="projects">
+          <div class="project"><div class="project-top"><span class="project-name">MTB Pay Merchant</span><span class="year">2025</span></div><p class="impact">Used by 100+ merchants</p></div>
+          <div class="project"><div class="project-top"><span class="project-name">Poh Poh</span><span class="year">2024</span></div><p class="impact">37% faster tasks in user testing</p></div>
+          <div class="extras" id="integrated-extras" inert><div class="extras-inner"><div class="project"><div class="project-top"><span class="project-name">Flowy</span><span class="year">Ongoing</span></div><p class="impact">21 shared components under review</p></div><div class="project"><div class="project-top"><span class="project-name">UZ</span><span class="year">2026</span></div><p class="impact">One brand identity across print and digital</p></div><div class="project"><div class="project-top"><span class="project-name">OrderFlow Landing Page</span><span class="year">2026</span></div><p class="impact">Launched OrderFlow’s product website</p></div></div></div>
+        </div>
+        <button class="reveal cursor-interaction" aria-expanded="false" aria-controls="integrated-extras"><span class="label">See More Project</span><i data-lucide="arrow-down" aria-hidden="true"></i></button>
+      </div></div>
+    </section>
+    <section data-variant="Soft strip" aria-label="Soft strip project reveal" hidden>
+      <div class="preview-stage"><div class="portfolio soft-strip" aria-label="Soft strip treatment">
+        <div class="projects">
+          <div class="project"><div class="project-top"><span class="project-name">MTB Pay Merchant</span><span class="year">2025</span></div><p class="impact">Used by 100+ merchants</p></div>
+          <div class="project"><div class="project-top"><span class="project-name">Poh Poh</span><span class="year">2024</span></div><p class="impact">37% faster tasks in user testing</p></div>
+          <div class="extras" id="strip-extras" inert><div class="extras-inner"></div></div>
+        </div>
+        <button class="reveal cursor-interaction" aria-expanded="false" aria-controls="strip-extras"><span class="label">See More Project</span><i data-lucide="chevron-down" aria-hidden="true"></i></button>
+      </div></div>
+    </section>
+    <section data-variant="Count cue" aria-label="Project reveal with count" hidden>
+      <div class="preview-stage"><div class="portfolio" aria-label="Count cue treatment">
+        <div class="projects">
+          <div class="project"><div class="project-top"><span class="project-name">MTB Pay Merchant</span><span class="year">2025</span></div><p class="impact">Used by 100+ merchants</p></div>
+          <div class="project"><div class="project-top"><span class="project-name">Poh Poh</span><span class="year">2024</span></div><p class="impact">37% faster tasks in user testing</p></div>
+          <div class="extras" id="count-extras" inert><div class="extras-inner"></div></div>
+        </div>
+        <button class="reveal cursor-interaction" aria-expanded="false" aria-controls="count-extras"><span class="label">See More Project</span><span class="count">3</span><i data-lucide="arrow-down" aria-hidden="true"></i></button>
+      </div></div>
+    </section>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('project-reveal-options');
+  const source = root.querySelector('#integrated-extras .extras-inner');
+  root.querySelectorAll('.extras-inner').forEach(inner => { if (inner !== source) inner.innerHTML = source.innerHTML; });
+  root.querySelectorAll('.portfolio').forEach(portfolio => {
+    const button = portfolio.querySelector('.reveal');
+    const extras = portfolio.querySelector('.extras');
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(expanded));
+      button.querySelector('.label').textContent = expanded ? 'See Fewer Projects' : 'See More Project';
+      portfolio.classList.toggle('open', expanded);
+      extras.inert = !expanded;
+      const count = button.querySelector('.count');
+      if (count) count.hidden = expanded;
+    });
+    if (globalThis.Tweak) {
+      const state = { height:60, label:'See More Project' };
+      const render = () => { portfolio.style.setProperty('--control-height', state.height + 'px'); if(button.getAttribute('aria-expanded') !== 'true') button.querySelector('.label').textContent = state.label; };
+      const tweak = new Tweak({container:portfolio,onChange:render});
+      tweak.addSlider(state,'height',{label:'Height',min:48,max:72,step:4,unit:'px'});
+      tweak.addSelect(state,'label',{label:'Wording',options:['See More Project','More projects','Show 3 more projects']});
+    }
+  });
+})();
+</script>

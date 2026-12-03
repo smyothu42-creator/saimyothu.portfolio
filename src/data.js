@@ -37,13 +37,13 @@ export const PROFILE = {
   signoff: 'Designed in Yangon, iced Americano nearby',
   // Plain strings render as text; { text, href } render as outbound links.
   note: [
-    'I’m a product designer and co-founder building ',
+    'Sai is a product designer and co-founder building ',
     { text: 'OrderFlow', href: ORDERFLOW_URL },
-    ', a browser-based ordering ecosystem for F&B businesses in Myanmar, from table ordering to kitchen operations. Previously, I designed products at ',
+    '. Previously, he designed products at ',
     { text: 'Heizen', href: 'https://www.heizen.work/' },
     ' and ',
     { text: 'Dinger', href: 'https://dinger.asia/' },
-    '.',
+    '. For nearly four years, He’ve been turning complex problems into simple and intuitive experiences.',
   ],
 }
 
@@ -112,10 +112,10 @@ export const CASES = [
           blocks: [
             { kind: 'lead', p: 'During busy hours, one order created pressure on every side of the counter. Staff had to listen, write it down and key it into the POS while the kitchen waited. Guests felt rushed by the queue behind them, and owners kept paying to replace menus whenever an item or price changed.' },
             { kind: 'split', cols: 2, items: [
-              { h: 'Owners', illustration: '/case/orderflow/problem-bill-watercolor-clear.webp', p: 'Menu items and prices changed often, and reprinting the menu each time added another recurring cost.' },
-              { h: 'Staff', illustration: '/case/orderflow/problem-typing-watercolor-clear.webp', p: 'They did not want to race through one POS entry after another during a rush. A wrong order created more work and could mean paying for the mistake themselves.' },
-              { h: 'Guests', illustration: '/case/orderflow/problem-no-answer-watercolor-clear.webp', p: 'A long line behind them made ordering stressful, but installing an app for one café was too much to ask.' },
-              { h: 'The kitchen', illustration: '/case/orderflow/problem-cookie-watercolor-clear.webp', p: 'The kitchen needed a clear printed order as soon as it was placed, without waiting for staff to repeat it across the room.' },
+              { h: 'Owners', illustration: '/case/orderflow/editorial-owner.webp', p: 'Menu items and prices changed often, and reprinting the menu each time added another recurring cost.' },
+              { h: 'Staff', illustration: '/case/orderflow/editorial-staff.webp', p: 'They did not want to race through one POS entry after another during a rush. A wrong order created more work and could mean paying for the mistake themselves.' },
+              { h: 'Guests', illustration: '/case/orderflow/editorial-guest.webp', p: 'A long line behind them made ordering stressful, but installing an app for one café was too much to ask.' },
+              { h: 'The kitchen', illustration: '/case/orderflow/editorial-kitchen.webp', p: 'The kitchen needed a clear printed order as soon as it was placed, without waiting for staff to repeat it across the room.' },
             ] },
           ],
         },
@@ -314,10 +314,10 @@ export const CASES = [
           blocks: [
             { kind: 'lead', p: 'Superfine Kitchen delivers lunch to Bay Area offices. Companies cover part of each meal, but employees were ordering through a third-party site designed for party catering. The site treated a recurring workday lunch like a one-off event: the allowance appeared only at checkout, while the cut-off and delivery status were hard to find or absent.' },
             { kind: 'split', cols: 2, items: [
-              { h: 'Office staff', illustration: '/case/superfine-employee/problem-office-watercolor.webp', p: 'Ordering between meetings, they discovered their company coverage and personal cost at the last step. The card charge could come as a surprise.' },
-              { h: 'Floor staff', illustration: '/case/superfine-employee/problem-floor-watercolor.webp', p: 'They ordered on a phone around their shifts. Small controls made the site harder to use, and an unclear cut-off could leave them without lunch.' },
-              { h: 'Company admins', illustration: '/case/superfine-employee/problem-admins-watercolor.webp', p: 'They set allowances, added employees and monitored spending, but that program context did not appear in the employee ordering experience.' },
-              { h: 'After ordering', illustration: '/case/superfine-employee/problem-old-site-watercolor.webp', p: 'The old site did not show a useful status, so employees could not check whether their lunch was coming.' },
+              { h: 'Office staff', illustration: '/case/superfine-employee/editorial-office.webp', p: 'Ordering between meetings, they discovered their company coverage and personal cost at the last step. The card charge could come as a surprise.' },
+              { h: 'Floor staff', illustration: '/case/superfine-employee/editorial-floor.webp', p: 'They ordered on a phone around their shifts. Small controls made the site harder to use, and an unclear cut-off could leave them without lunch.' },
+              { h: 'Company admins', illustration: '/case/superfine-employee/editorial-admin.webp', p: 'They set allowances, added employees and monitored spending, but that program context did not appear in the employee ordering experience.' },
+              { h: 'After ordering', illustration: '/case/superfine-employee/editorial-status.webp', p: 'The old site did not show a useful status, so employees could not check whether their lunch was coming.' },
             ] },
           ],
         },
@@ -420,55 +420,121 @@ export const CASES = [
     desc: 'The driver app for a Bay Area office meal service, from the kitchen to the door.',
     short: 'A delivery driver app.', // one line for More Work
     art: { img: '/case/superfine/cover.jpg?v=7', thumb: '/case/superfine/thumb.jpg?v=4', card: '/case/superfine/thumb.jpg?v=4', text: 'Superfine Kitchen', color: '#5a3a52', bg: 'linear-gradient(160deg,#f4d9ec,#efd6f3 50%,#f6dbe6)' },
-    // Same structure as Heizen Studio Meetings: why, flows, where it leads. Facts
-    // come from the driver prototype (sfk-driver-app: its README, review notes and
-    // commit history). The flows are cut from one real recording of that prototype,
-    // made with tools/case-video. The longer six-phase version is in git (83b7696).
+    // Follows the MTB case structure using the existing driver prototype evidence.
     study: {
+      navTop: false,
+      overviewNav: 'Project Overview',
       layout: 'story',
-      heading: 'Designing the driver app that gets lunch from one kitchen to every office',
+      heading: 'From kitchen to door, prototyped in three sprints.',
       // TODO(Sai): confirm "I designed and prototyped" matches your part.
       summary: 'Superfine Kitchen cooks in San Francisco and delivers lunch to offices around the Bay Area with its own drivers. At Heizen I designed and prototyped their driver app: the shift from the kitchen to the door, and the hand-offs with dispatch.',
+      glance: {
+        jumpLabel: 'Overview',
+        items: [
+          { label: 'Business need', value: 'Give drivers one app for kitchen pickup, navigation, office setup and proof of delivery, with dispatch able to follow the shift.' },
+          { label: 'Role', value: 'I designed the driver flows and built a working prototype in Figma and Claude Code.' },
+          { label: 'Collaboration', value: 'Superfine reviewed the working prototype after each of three sprints, shaping the reference for the real build.' },
+          { label: 'Result', value: 'A working prototype reviewed over three sprints and used as the reference for implementation. Delivery-time and adoption results have not been recorded.' },
+        ],
+      },
       accent: '#44403c',
       tags: ['Mobile', 'Logistics', 'AI prototyping'],
       role: 'Product Designer',
       scope: ['Driver app'],
       // TODO(Sai): confirm the dates (driver sprints ran Oct 13–30 2026, updates into Nov).
       duration: 'Oct to Nov 2026',
+      timeline: 'Oct to Nov 2026',
+      metaIndustry: true,
       team: [],
       gallery: [],
       tools: 'Figma, Claude Code',
       sections: [
         {
           id: 'problem',
-          nav: 'Why we built it',
-          title: 'Hot food and one free hand',
+          nav: 'The delivery',
+          jumpLabel: 'The delivery',
+          title: 'Hot food and one free hand.',
           blocks: [
             { kind: 'lead', p: 'Superfine’s drivers run one to three stops from the kitchen, with bags in their hands and parking, access and setup that change at every office. Hot food has 60 minutes from loading, and dispatch needs to know who is where.' },
             { kind: 'lead', p: 'The job is to see the orders, follow the instructions, navigate, prove the delivery and let Superfine track them. What we wanted was one app for the shift, from the kitchen to the door, that dispatch can follow live.' },
+            { kind: 'split', items: [
+              { h: 'Time-sensitive food', p: 'Hot food has 60 minutes from loading, so the delivery order matters.' },
+              { h: 'Hands already full', p: 'Drivers carry bags while checking the next action on their phone.' },
+              { h: 'Every office is different', p: 'Parking, access and setup instructions change at each stop.' },
+              { h: 'Dispatch needs visibility', p: 'Pickup, arrival and delivery need clear checkpoints throughout the shift.' },
+            ] },
+          ],
+        },
+        {
+          id: 'rules',
+          nav: 'The brief',
+          jumpLabel: 'The brief',
+          title: 'The delivery brief became three requirements.',
+          blocks: [
+            { kind: 'list', items: [
+              'Keep the next delivery action clear on a phone.',
+              'Put hot orders first and keep office instructions close to the stop.',
+              'Confirm each hand-off from kitchen pickup to proof of delivery.',
+            ] },
+          ],
+        },
+        {
+          id: 'shift',
+          nav: 'Four decisions',
+          jumpLabel: 'Four decisions',
+          title: 'Four decisions for the delivery run.',
+          blocks: [
+            { kind: 'lead', p: 'The flow follows the driver’s actual sequence: load the orders, travel to the stop, follow the office instructions and record the delivery. Each checkpoint makes the next action explicit.' },
+            { kind: 'split', items: [
+              { h: 'Check the load before leaving', p: 'Scan each packing slip and confirm the loaded orders at the kitchen.' },
+              { h: 'Put the hot order first', p: 'Make the hot order the first stop and hand navigation over to Google Maps.' },
+              { h: 'Show setup one step at a time', p: 'After arrival, guide the driver through the office’s setup instructions in sequence.' },
+              { h: 'Finish with proof', p: 'Collect the reusable totes and take a proof photo before the stop is marked delivered.' },
+            ] },
           ],
         },
         {
           id: 'run',
           nav: 'One delivery',
-          group: 'Design Walkthrough',
-          notitle: true,
+          jumpLabel: 'One delivery',
+          title: 'From pickup to proof of delivery.',
           blocks: [
+            { kind: 'lead', p: 'These recordings show the working prototype through four stages of a delivery run.' },
             // cut from one recording of the prototype, see tools/case-video/cfg-drv-*-raw.json
-            { kind: 'flows', label: 'Driver app', items: [
-              { tag: 'Kitchen', title: 'Kitchen Pickup', desc: 'Go on duty, scan each packing slip, then slide to confirm the load.', src: '/case/superfine/flows/kitchen.mp4?v=2', poster: '/case/superfine/flows/kitchen.jpg?v=2', alt: 'Driver app: going on duty, scanning packing slips at the kitchen, ticking each order and sliding to confirm' },
-              { tag: 'Drive', title: 'Hot Order First', desc: 'The hot order is the first stop, with Google Maps for the way there.', src: '/case/superfine/flows/drive.mp4?v=2', poster: '/case/superfine/flows/drive.jpg?v=2', alt: 'Driver app: the hot order as the first stop, handing off to Google Maps' },
-              { tag: 'Door', title: 'At the Door', desc: 'Slide on arrival, then follow the setup steps one at a time.', src: '/case/superfine/flows/door.mp4?v=2', poster: '/case/superfine/flows/door.jpg?v=2', alt: 'Driver app: sliding to arrive, then the setup instructions in order' },
-              { tag: 'Proof', title: 'Proof of Delivery', desc: 'Collect the totes, take the proof photo, and the stop is delivered.', src: '/case/superfine/flows/proof.mp4?v=2', poster: '/case/superfine/flows/proof.jpg?v=2', alt: 'Driver app: collecting reusable totes, taking the proof photo and the delivered screen' },
+            { kind: 'flowphone', label: 'Driver app',
+              steps: [
+                { h: '01 · Kitchen pickup', ps: ['Go on duty, scan the packing slips and slide to confirm the load.'] },
+                { h: '02 · Hot order first', ps: ['Follow the first stop and open Google Maps for navigation.'] },
+                { h: '03 · At the door', ps: ['Slide to confirm arrival and follow the setup instructions one at a time.'] },
+                { h: '04 · Proof of delivery', ps: ['Collect the totes, take a proof photo and complete the stop.'] },
+              ],
+              items: [
+              { name: 'Kitchen Pickup', src: '/case/superfine/flows/kitchen.mp4?v=2', poster: '/case/superfine/flows/kitchen.jpg?v=2', alt: 'Driver app: going on duty, scanning packing slips at the kitchen, ticking each order and sliding to confirm' },
+              { name: 'Hot Order First', src: '/case/superfine/flows/drive.mp4?v=2', poster: '/case/superfine/flows/drive.jpg?v=2', alt: 'Driver app: the hot order as the first stop, handing off to Google Maps' },
+              { name: 'At the Door', src: '/case/superfine/flows/door.mp4?v=2', poster: '/case/superfine/flows/door.jpg?v=2', alt: 'Driver app: sliding to arrive, then the setup instructions in order' },
+              { name: 'Proof of Delivery', src: '/case/superfine/flows/proof.mp4?v=2', poster: '/case/superfine/flows/proof.jpg?v=2', alt: 'Driver app: collecting reusable totes, taking the proof photo and the delivered screen' },
             ] },
           ],
         },
         {
           id: 'leads-to',
-          nav: 'Where it leads',
-          title: 'From prototype to the real build',
+          nav: 'The handoff',
+          jumpLabel: 'The handoff',
+          title: 'A working reference for the real build.',
           blocks: [
             { kind: 'lead', p: 'Superfine reviewed a working prototype after each of three sprints, and it’s now the reference for the real build. Still open: texting customers, crew roles on a stop, and what happens after the last stop.' },
+          ],
+        },
+        {
+          id: 'result',
+          nav: 'The outcome',
+          jumpLabel: 'The outcome',
+          title: 'What I can show.',
+          blocks: [
+            { kind: 'lead', p: 'The result is a reviewed prototype covering kitchen pickup, navigation, office setup and proof of delivery. It guides implementation; live adoption and delivery-time improvements have not been measured.' },
+            { kind: 'stats', h: 'Prototype delivery', items: [
+              { num: '3', label: 'Sprints with prototype reviews' },
+            ] },
           ],
         },
       ],
@@ -721,8 +787,8 @@ export const CASES = [
           blocks: [
             { kind: 'lead', p: 'The study focused on four participants who wanted to save money or gold in smaller amounts. We asked about their existing saving habits, familiar transfer methods and what they needed to trust the outcome of a transaction.' },
             { kind: 'illustrated-needs', items: [
-              { src: '/case/pohpoh/need-saving-watercolor.webp', p: 'Save gold over time, even when the price is high.' },
-              { src: '/case/pohpoh/need-transfers-watercolor.webp', p: 'Deposit and withdraw money or gold easily.' },
+              { src: '/case/pohpoh/editorial-saving.webp', p: 'Save gold over time, even when the price is high.' },
+              { src: '/case/pohpoh/editorial-transfer.webp', p: 'Deposit and withdraw money or gold easily.' },
             ] },
           ],
         },
@@ -1001,7 +1067,7 @@ export const CASES = [
 ]
 
 // Project order on the home page and in the case study pager.
-export const HOME_WORK = ['orderflow', 'superfine-employee', 'flowy-design-system', 'pohpoh', 'mtb-pay-merchant', 'uz-branding']
+export const HOME_WORK = ['orderflow', 'superfine-employee', 'mtb-pay-merchant', 'pohpoh', 'flowy-design-system', 'uz-branding']
 export const MORE_WORK = []
 
 // Testimonials on the home page. Use real quotes only, with the person's

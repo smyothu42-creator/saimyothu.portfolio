@@ -312,7 +312,8 @@ export default function App() {
     if (swipe && !still) {
       sliding.current = true
       scroller.lenis?.stop()
-      setSlide({ kind: 'rail', name: next.name, slug: next.slug, from: from.name, fromSlug: from.slug, dir: next.name === 'contact' ? 1 : -1, to, key, scrollY, nav })
+      const dir = next.name === 'contact' ? 1 : -1
+      setSlide({ kind: 'rail', name: next.name, slug: next.slug, from: from.name, fromSlug: from.slug, dir, to, key, scrollY, nav })
       return
     }
     transition(() => {

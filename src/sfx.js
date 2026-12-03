@@ -1,5 +1,5 @@
-const SELECT = '/sounds/select.mp3'
-const CLICK_VOLUME = 0.4
+const SELECT = '/sounds/cushion-select.mp3'
+const CLICK_VOLUME = 0.24
 const INTERACTIVE = [
   'a[href]',
   'button',
@@ -68,7 +68,14 @@ export function installUiSounds() {
 
     const source = context.createBufferSource()
     const gain = context.createGain()
-    const stop = () => source.stop()
+    // Fade an interrupted click instead of cutting its waveform abruptly.
+    const stop = () => {
+      const now = context.currentTime
+      gain.gain.cancelScheduledValues(now)
+      gain.gain.setValueAtTime(gain.gain.value, now)
+      gain.gain.linearRampToValueAtTime(0, now + 0.015)
+      source.stop(now + 0.018)
+    }
     source.buffer = buffer
     gain.gain.value = volume
     source.connect(gain)

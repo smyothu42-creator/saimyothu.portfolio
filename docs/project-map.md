@@ -69,15 +69,18 @@ Vercel rewrites direct requests to `index.html`; without that rewrite, deep-link
 - `pohpoh`
 - `uz-branding`
 
-The home page and case pager use this subset/order from `HOME_WORK`: `orderflow`, `superfine-employee`, `flowy-design-system`, `pohpoh`, `mtb-pay-merchant`, `uz-branding`. `sfk-driver-app` is routable by slug but is not listed on Home.
+The case pager uses `HOME_WORK`: `orderflow`, `superfine-employee`, `mtb-pay-merchant`, `pohpoh`, `flowy-design-system`, `uz-branding`. Home shows only the first four with no expansion control. Main navigation contains About and Contact. The Driver App is temporarily hidden from project lists and navigation, but its case-study route and content remain available.
 
 Each case can provide metadata, art, summary/glance content, section records, blocks, galleries, and an accent. `CaseStudy.jsx` is the schema consumer; confirm its block switch before adding a new `kind`.
+
+The Driver App case follows the MTB Merchant structure: four-column metadata, introduction, project overview, section jump navigation, problem, brief, four decisions, a `flowphone` walkthrough, implementation handoff and an outcome section. Its results describe the reviewed prototype rather than live adoption.
 
 ## Active component map
 
 ### Route pages
 
 - `Home.jsx` — landing-stage composition, home project previews, and project list.
+- `Intro.jsx` — first-load/reload wordmark fill and measured header-logo docking, mounted beside App in `main.jsx`.
 - `AboutPage.jsx` — biography, sorted experience, approach, testimonials, current toolkit, and external links.
 - `ContactPage.jsx` — availability/location facts plus email, social, and resume channels.
 - `SnapsPage.jsx` — placeholder route.
@@ -100,7 +103,7 @@ Each case can provide metadata, art, summary/glance content, section records, bl
 - `avif.js` — image URL optimization based on the build-generated inventory.
 - `scroll.js` — shared smooth-scroll access.
 - `dates.js` — `YYYY-MM` sorting and labels.
-- `sfx.js` — delegated sounds for interactive elements.
+- `sfx.js` — retained, inactive sound module; not imported by the application.
 - `useDragPill.js` — pointer selection logic shared by filters and other pills.
 
 ### Present but not mounted by current imports
@@ -132,7 +135,7 @@ Each case can provide metadata, art, summary/glance content, section records, bl
 | `react`, `react-dom` | components, hooks, root rendering, portals, synchronous transition swaps |
 | `gsap` | transition and interaction animation |
 | `lenis` | smooth scrolling |
-| `@gsap/react` | declared dependency; currently unused in source imports |
+| `@gsap/react` | scoped, automatically cleaned-up initial wordmark intro timeline |
 | `vite`, `@vitejs/plugin-react` | development server, transforms, bundling, page chunks |
 | `eslint` and React plugins | static checks and Hooks/Refresh rules |
 

@@ -631,7 +631,7 @@ function Block({ block }) {
 }
 
 // Who was in the room: a donut, with the count in the hole and the roles beside it.
-const DONUT_COLORS = ['#416d50', '#739a79', '#9fbea1', '#c8dcca']
+const DONUT_COLORS = ['var(--rv-art-emerald)', 'var(--rv-art-cobalt)', 'var(--rv-art-coral)', 'var(--rv-art-gold)']
 function Donut({ items, p }) {
   const sum = items.reduce((a, it) => a + it.n, 0)
   const r = 46

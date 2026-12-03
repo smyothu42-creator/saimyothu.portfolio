@@ -8,11 +8,57 @@
   --rv-muted: #6e6e73;
   --rv-line: #d2d2d7;
   --rv-paper: #ffffff;
+  --rv-art-emerald: #008461;
+  --rv-art-cobalt: #174be8;
+  --rv-art-coral: #f64077;
+  --rv-art-gold: #f3b33d;
+  --rv-art-cobalt-tint: #eef1ff;
+  --rv-art-cobalt-line: #d5ddff;
+  --rv-art-cobalt-ink: #1740aa;
   --rv-frame: clamp(18px, 6vw, 96px);
   --rv-gutter: clamp(36px, 4.6vw, 84px);
   --rv-title-tracking: -.012em;
   --rv-dash-x: repeating-linear-gradient(to right, #dedede 0 2px, transparent 2px 4px);
   --rv-dash-y: repeating-linear-gradient(to bottom, #dedede 0 2px, transparent 2px 4px);
+}
+
+.is-intro { overflow: hidden; }
+.is-intro .em-top { transform: none !important; }
+.is-intro .em-case-nav, .is-intro .em-case-progress { visibility: hidden; }
+.is-intro .em-home .em-intro, .is-intro .em-home .em-row { animation-play-state: paused !important; }
+.intro-overlay { position: fixed; inset: 0; z-index: 1000; isolation: isolate; }
+.intro-background { position: absolute; inset: 0; background: #fff; }
+.intro-wordmark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  visibility: hidden;
+  white-space: nowrap;
+  font-family: 'Pristine Script', cursive;
+  font-size: clamp(48px, 10vw, 112px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .005em;
+  will-change: transform;
+}
+.intro-wordmark-base { color: #d2d2d7; }
+.intro-wordmark-gradient {
+  position: absolute;
+  /* Pristine Script's trailing pencil swash overhangs the text box (right of
+     the advance width and above the line box). background-clip: text only
+     paints inside the border box, so grow the box past the overhang or the
+     swash tip stays on the grey base. Symmetric inset + centered text keeps
+     the glyphs registered on top of .intro-wordmark-base. */
+  inset: -0.18em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(100deg, var(--rv-art-emerald), var(--rv-art-cobalt) 38%, var(--rv-art-coral) 72%, var(--rv-art-gold));
+  background-clip: text;
+  -webkit-background-clip: text;
+  clip-path: inset(-30% 100% -30% 0%);
 }
 
 html, body {
@@ -1710,6 +1756,78 @@ html:has(.rv-sheet.is-home) { overflow-x: clip; }
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .em-top.is-hidden { transform: translateY(-110%); }
+.em-case-progress {
+  --case-progress: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 32;
+  background: rgba(32, 40, 51, .05);
+  pointer-events: none;
+}
+.em-case-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--rv-art-emerald), var(--rv-art-cobalt) 38%, var(--rv-art-coral) 72%, var(--rv-art-gold));
+  transform: scaleX(var(--case-progress));
+  transform-origin: left;
+}
+.is-sliding .em-case-progress,
+.pg-pane .em-case-progress,
+.pg-rail .em-case-progress { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .em-case-progress { transition: none; }
+}
+.em-case-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 76px;
+  padding: 16px max(36px, calc((100% - 1232px) / 2));
+  background: var(--rv-paper);
+  color: var(--rv-ink);
+  font: 500 14px var(--font);
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-110%);
+  transition: transform .35s cubic-bezier(.4, 0, .2, 1), opacity .35s cubic-bezier(.4, 0, .2, 1), visibility 0s .35s;
+}
+.em-case-nav.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+.em-case-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  transition: color .18s ease;
+}
+.em-case-nav svg { width: 20px; height: 20px; }
+.em-case-nav a:hover { color: var(--rv-muted); }
+.em-case-nav a:focus-visible { outline: 2px solid var(--rv-ink); outline-offset: 4px; }
+@media (max-width: 860px) {
+  .em-case-nav { min-height: 68px; padding: 12px max(20px, env(safe-area-inset-left)) 12px max(20px, env(safe-area-inset-right)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .em-case-nav { transition: none; }
+}
 .em-top nav {
   display: flex;
   gap: 28px;
@@ -2175,7 +2293,15 @@ html:has(.rv-sheet.is-home) { overflow-x: clip; }
   white-space: nowrap;
 }
 
-.em-work { padding: 34px 56px 80px 40px; background: #f2f2f3; }
+.em-work {
+  --work-left: 40px;
+  --work-right: 56px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 34px var(--work-right) 0 var(--work-left);
+  background: #f2f2f3;
+}
 
 /* Home ↔ About/Contact: the white pane opens to the full window and back
    (see PagePane in App.jsx). The layer inside stays full-width so the page
@@ -2279,11 +2405,14 @@ html:has(.rv-sheet.is-home) { overflow-x: clip; }
   line-height: 1.45;
 }
 .em-intro a {
-  color: #8a8a8e;
+  color: var(--rv-soft);
   font-weight: 500;
   text-decoration: none;
 }
 .em-list { margin-top: 56px; border-top: 1px solid rgba(32, 40, 51, 0.07); }
+.em-home .em-list { display: flex; flex-direction: column; flex: 1; }
+.em-home .em-list .em-row { display: flex; align-items: center; flex: 1; padding: 24px 0; }
+.em-home .em-list .em-row-body { width: 100%; }
 .em-row {
   position: relative;
   display: block;
@@ -2299,7 +2428,7 @@ html:has(.rv-sheet.is-home) { overflow-x: clip; }
 }
 .em-row-body {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 20px;
 }
@@ -2311,6 +2440,8 @@ html:has(.rv-sheet.is-home) { overflow-x: clip; }
   gap: 24px;
 }
 .em-row-index {
+  /* Temporarily hidden; retain markup for easy restoration. */
+  display: none;
   flex: none;
   color: #8a8a8e;
   font-family: var(--font);
@@ -2361,7 +2492,7 @@ html:has(.rv-sheet.is-home) { overflow-x: clip; }
   display: block;
   margin-top: 8px;
   max-width: 36em;
-  color: #8a8a8e;
+  color: var(--rv-muted);
   font-size: 16px;
   line-height: 1.45;
   transform-origin: left center;
@@ -3503,7 +3634,7 @@ html:has(.rv-sheet.is-home) { overflow-x: clip; }
   max-width: calc(100% - 2 * var(--jump-edge));
   transform: translateX(-50%);
   border: 1px solid rgba(32, 40, 51, 0.12);
-  border-radius: 4px;
+  border-radius: 14px;
   background: var(--rv-paper);
   box-shadow: 0 4px 16px rgba(32, 40, 51, 0.07);
   font-size: 0.875rem;
@@ -3541,7 +3672,7 @@ html:has(.rv-sheet.is-home) { overflow-x: clip; }
   justify-content: center;
   min-height: 44px;
   padding: 0 clamp(4px, 1.2vw, 14px);
-  border-radius: 4px;
+  border-radius: 10px;
   color: var(--rv-muted);
   font-weight: 500;
   text-decoration: none;
@@ -3549,9 +3680,9 @@ html:has(.rv-sheet.is-home) { overflow-x: clip; }
 }
 .em-case-jump-list a:hover { color: var(--rv-ink); }
 .em-case-jump-list a[aria-current] {
-  background: #e7f1e8;
-  box-shadow: inset 0 0 0 1px #cfdfd0;
-  color: #263f2e;
+  background: #ededf0;
+  box-shadow: inset 0 0 0 1px #dedee3;
+  color: var(--rv-ink);
 }
 .em-case-jump-list a:focus-visible { outline-offset: -2px; }
 
@@ -4038,13 +4169,29 @@ html:has(.rv-sheet.is-home) { overflow-x: clip; }
   .em-stage {
     position: relative;
     top: auto;
-    height: 220px;
+    height: 88px;
     margin: 0;
     border-radius: 0;
   }
-  .em-work { padding: 4px 20px 56px; }
+  .em-work { --work-left: 20px; --work-right: 20px; min-height: calc(100dvh - 88px); padding: 4px 20px 0; }
   .em-intro { margin-top: 36px; font-size: 18.9px; }
   .em-list { margin-top: 36px; }
+  /* The mobile stage is a header only; project links open directly. */
+  .em-home .em-stage > .em-stage-line,
+  .em-home .em-stage > .em-shot { display: none; }
+  .em-home .em-stage { container-type: normal; }
+  .em-home .em-stage-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .em-home .em-row { padding: 24px 0; touch-action: manipulation; }
+  .em-home .em-row-body { gap: 12px; }
+  .em-home .em-row-index { font-size: 28px; }
+  .em-home .em-row-top { gap: 12px; flex-wrap: wrap; }
+  .em-home .em-row-name { font-size: 20px; line-height: 1.3; }
+  .em-home .em-row-year { font-size: 14px; }
+  .em-home .em-row:active { background: rgba(32, 40, 51, 0.04); }
   .em-snaps { grid-template-columns: 1fr 1fr; padding: 8px 12px 40px; }
   .em-root.is-contact .sv-col { width: 100%; max-width: none; margin: 0; padding: 0; }
   .em-root.is-contact .em-top { padding: 20px 20px 4px; }

@@ -8,7 +8,7 @@ import { EMAIL, SOCIALS, ABOUT } from '../data'
 export function StageHint({ children }) {
   return (
     <p className="em-stage-line">
-      <img className="em-stage-illustration" src="/illustrations/watercolor-project-hover-green.webp" alt="" width="1086" height="724" />
+      <img className="em-stage-illustration" src="/illustrations/editorial-home.webp" alt="" width="1536" height="1024" />
       {children}
     </p>
   )
