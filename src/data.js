@@ -1147,13 +1147,11 @@ export const ABOUT = {
   // One entry per line.
   headline: ['Understand the people and the business first,', 'then make it simple to use.'],
   bio: [
-    'I’m 23, a product designer at Heizen. I design OrderFlow, the ordering system cafés in Myanmar use from table to kitchen. I believe less is more: clear communication and sound judgement help me decide what to keep and what to cut.',
+    'I’m a product designer at Heizen. I design OrderFlow, the ordering system cafés in Myanmar use from table to kitchen. I believe less is more: clear communication and sound judgement help me decide what to keep and what to cut.',
     'I started making social, print and campaign visuals in 2023, moved into product UI in 2024, and joined Heizen in 2025. I start with a user or business problem, find a solution before drawing screens, and work closely with the team to build it, writing code when needed.',
   ],
   // One entry per line.
-  experienceLead: ['My Journey by Age'],
-  // Experience is shown as one chapter per year, labelled by age: 20 in 2023.
-  birthYear: 2003,
+  experienceLead: ['My Journey'],
   // A few lines of text for each year.
   years: {
     // Placeholder copy; replace with your own.
@@ -1166,7 +1164,7 @@ export const ABOUT = {
   // `logo` is optional (falls back to the company initial on a tile).
   // `note` (optional) shows when the row is opened.
   experience: [
-    { co: 'OrderFlow', role: 'Co-Founder & Product Designer', start: '2025-11', end: null, logo: '/logos/orderflow-icon.png', note: 'QR table ordering for cafés, restaurants and tea houses in Myanmar. I lead product and design.' },
+    { co: 'OrderFlow', role: 'Co-Founder & Product Designer', shortRole: 'Product Designer', start: '2025-11', end: null, logo: '/logos/orderflow-icon.png', note: 'QR table ordering for cafés, restaurants and tea houses in Myanmar. I lead product and design.' },
     { co: 'Heizen', role: 'Product Designer', start: '2025-11', end: '2026-11', logo: '/logos/heizen.png', note: 'Leading product design. Most days sit between strategy, systems and shipping.' },
     { co: 'Prime Ace Limousine', role: 'UI/UX Designer', start: '2025-09', end: '2025-11', logo: '/logos/prime-ace.png' },
     { co: 'Dinger', role: 'UX/UI Designer', start: '2024-12', end: '2025-12', logo: '/logos/dinger-logo.png', note: 'Learned to design flows, not just screens, and why clear structure matters.' },
@@ -1183,7 +1181,7 @@ export const ABOUT = {
     'My favourite line, from Green Book: “Whatever you do, do it 100%. When you work, work. When you laugh, laugh.”',
     'I keep my ego in check as much as I can. Ego is a double-edged sword.',
   ],
-  takeSign: 'Sai', // signed in the script font
+  takeSign: 'Sai', // signature under the lead quote
 
   // "What a product designer does": my view, then two tabs, each a short path
   // of steps (`word` is shown big, `line` under it when picked).
@@ -1209,9 +1207,7 @@ export const ABOUT = {
       },
     ],
   },
-  // Core values on the About page are hidden for now (the home page strip
-  // still uses them); set true to show them again.
-  showValues: false,
+  // Core values previously shown on the About page.
   values: [
     'Make the complex feel simple.',
     'Design for the business, not just the screen.',
@@ -1219,9 +1215,9 @@ export const ABOUT = {
   ],
   // Photos shown under the core values (`caption` optional).
   photos: [
-    { src: '/sai-stage.jpg', alt: 'Sai speaking on stage with a microphone', caption: 'Startup World Cup Myanmar 2026, regional final' },
-    { src: '/sai-talk.jpg', alt: 'Sai presenting Flowy, the OrderFlow AI assistant, to an audience with the slide on a projector screen', caption: 'Presenting OrderFlow’s AI assistant', position: '0% 0%', phonePosition: '0% 60%' },
-    { src: '/sai-raw-setup-clean.jpg', alt: 'Sai and a teammate working on laptops at a table at RAW Coffee Lounge', caption: 'Setting up OrderFlow at RAW Coffee Lounge' },
+    { src: '/sai-stage.jpg', alt: 'Sai speaking on stage with a microphone' },
+    { src: '/sai-talk.jpg', alt: 'Sai presenting Flowy, the OrderFlow AI assistant, to an audience with the slide on a projector screen', position: '0% 0%', phonePosition: '0% 60%' },
+    { src: '/sai-raw-setup-clean.jpg', alt: 'Sai and a teammate working on laptops at a table at RAW Coffee Lounge' },
   ],
 }
 

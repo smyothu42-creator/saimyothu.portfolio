@@ -47,7 +47,7 @@ function PagePane({ name, slug, back, targetY, onDone }) {
     const baseBlocks = content ? [
       content.querySelector('h1'),
       content.querySelector('.em-case-meta, .about-bio, .contact-lede'),
-      content.querySelector('.rv-stage, .about-xp, .contact-facts'),
+      content.querySelector('.rv-stage, .about-facts, .contact-facts'),
       content.querySelector('.about-hero-photo, .contact-channels, .em-sec'),
     ].filter(Boolean) : []
     // Testimonials already in view animate with the page open. The rest stay

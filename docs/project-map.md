@@ -81,7 +81,7 @@ The Driver App case follows the MTB Merchant structure: four-column metadata, in
 
 - `Home.jsx` — landing-stage composition, home project previews, and project list.
 - `Intro.jsx` — first-load/reload wordmark fill and measured header-logo docking, mounted beside App in `main.jsx`.
-- `AboutPage.jsx` — biography, sorted experience, approach, testimonials, current toolkit, and external links.
+- `AboutPage.jsx` — profile and facts, year timeline, photo essay, testimonials with a scroll reveal, experience record, and colophon.
 - `ContactPage.jsx` — availability/location facts plus email, social, and resume channels.
 - `SnapsPage.jsx` — placeholder route.
 - `CaseStudy.jsx` — case lookup, metadata, cover, jump navigation, block dispatch, gallery, and previous/next navigation.
@@ -118,7 +118,7 @@ The Driver App case follows the MTB Merchant structure: four-column metadata, in
 | Project descriptions, case sections, study media references | `src/data.js` |
 | Home project order | `src/data.js` (`HOME_WORK`) |
 | Home metric/year/preview type and media | `src/components/Home.jsx` (`HOME_PROJECTS`) |
-| About biography, experience, approach, testimonials | `src/data.js`; layout in `AboutPage.jsx` |
+| About biography, journey years, photos, experience, testimonials | `src/data.js` and layout in `AboutPage.jsx` |
 | Route or alias | `src/pages.js`; review navigation behavior in `App.jsx` |
 | Case block type | `CaseStudy.jsx` plus `CaseBlocks.jsx` or `Story.jsx` |
 | Global/editorial styling | `src/revamp.css`, after checking earlier layers |

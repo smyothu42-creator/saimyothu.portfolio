@@ -93,6 +93,10 @@ Container queries are used for dense visualizations such as journey maps. Test t
 
 Home uses a flex column to distribute the four featured rows across the remaining viewport height below the intro, with the last divider at the bottom and no reserved footer space. Mobile subtracts its 88px header from the dynamic viewport height. Short screens retain minimum row padding and can scroll.
 
+About opens with a Satoshi headline, portrait and facts, followed by a timeline, three photos, testimonials and an experience record. Cobalt marks the current timeline chapter. Each testimonial uses the photo grid above it, with the author in the first column and the quote across the other two. Quotes share the opening paragraph’s Figtree typography.
+
+The About opener uses two equal columns, with the portrait filling the right half to the height of the copy. Below 861px the portrait spans the content width at a 16:15 ratio and each testimonial places the author above the quote. The timeline runs four columns above 1023px and two down to 641px. At 640px and below the timeline and photo essay stack, with landscape crops for the three photos.
+
 ## Flowy tokens and components
 
 `src/flowy/flowy.css` defines a separate semantic token system under `.fy`:
